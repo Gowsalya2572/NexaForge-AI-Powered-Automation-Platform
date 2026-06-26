@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f1f6f4;
+  background: #172836;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ffc801;
+  outline-offset: 4px;
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .glass-card {
+    @apply border border-arctic/10 bg-arctic/[0.055] shadow-card backdrop-blur-xl;
+  }
+
+  .gradient-border {
+    background:
+      linear-gradient(#172836, #172836) padding-box,
+      linear-gradient(135deg, rgba(255, 200, 1, 0.72), rgba(217, 232, 226, 0.16), rgba(255, 153, 50, 0.52)) border-box;
+    border: 1px solid transparent;
+  }
+
+  .icon-yellow{
+  filter: brightness(0) saturate(100%)
+          invert(77%) sepia(89%) saturate(1057%)
+          hue-rotate(357deg) brightness(103%) contrast(103%);
+}
+
+.icon-black {
+  filter: brightness(0);
+}
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition duration-200 ease-out;
+  }
+
+  .btn-primary {
+    @apply bg-forsythia text-noir shadow-glow hover:-translate-y-0.5 hover:bg-saffron;
+  }
+
+  .btn-secondary {
+    @apply border border-arctic/15 bg-arctic/10 text-arctic hover:-translate-y-0.5 hover:border-forsythia/60 hover:bg-arctic/15;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-semibold uppercase tracking-[0.24em] text-forsythia;
+  }
+}
