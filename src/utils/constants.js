@@ -14,7 +14,7 @@ export const features = [
     summary: 'Self-healing workflows detect schema drift, retry failures, and route exceptions before teams wake up.',
     metric: '92%',
     metricLabel: 'less manual triage',
-     layout: "md:col-span-2 md:row-span-2",
+    layout: "md:col-span-2 md:row-span-2",
   },
   {
     title: 'Decision Intelligence',
@@ -22,7 +22,7 @@ export const features = [
     summary: 'AI models convert operational events into forecasted actions, approvals, and revenue-impact summaries.',
     metric: '4.8x',
     metricLabel: 'faster analysis cycles',
-     layout: "md:col-span-1",
+    layout: "md:col-span-1",
   },
   {
     title: 'Agentic Orchestration',
@@ -38,7 +38,7 @@ export const features = [
     summary: 'Surface expansion risk, churn predictors, and account anomalies directly in your operating cadence.',
     metric: '18%',
     metricLabel: 'pipeline lift',
-   layout: "md:col-span-1",
+    layout: "md:col-span-1",
   },
   {
     title: 'Knowledge Graph Links',

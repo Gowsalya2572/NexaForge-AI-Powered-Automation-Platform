@@ -9,11 +9,11 @@ import AuditAnalytics from './AuditAnalytics';
 const FeatureCard = React.memo(
   ({ feature, index, active, onActivate }) => {
     return (
-     <article
-  tabIndex={0}
-  onMouseEnter={() => onActivate(index)}
-  onFocus={() => onActivate(index)}
-  className={`
+      <article
+        tabIndex={0}
+        onMouseEnter={() => onActivate(index)}
+        onFocus={() => onActivate(index)}
+        className={`
     gradient-border
     group
     h-full
@@ -30,7 +30,7 @@ const FeatureCard = React.memo(
     hover:shadow-glow
     ${active ? "ring-1 ring-forsythia/40 bg-arctic/[0.06]" : ""}
   `}
->
+      >
         {/* HEADER */}
 
         <div className="flex items-start justify-between">
@@ -39,11 +39,10 @@ const FeatureCard = React.memo(
 
             <Icon
               name={feature.icon}
-              className={`h-6 w-6 ${
-                feature.icon === "cube-16-solid.svg"
+              className={`h-6 w-6 ${feature.icon === "cube-16-solid.svg"
                   ? "icon-black"
                   : "icon-yellow"
-              }`}
+                }`}
             />
 
           </div>

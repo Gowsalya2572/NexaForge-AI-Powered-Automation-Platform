@@ -50,119 +50,212 @@ const AIActivityCard = () => {
 
       </div>
 
-      {/* Mini Chart */}
+      {/* Weekly Activity */}
 
-      <div className="mt-8 rounded-xl border border-white/5 bg-white/5 p-4">
+      <div className="mt-8 rounded-xl border border-white/5 bg-white/5 p-5">
 
-  <div className="flex items-center justify-between">
-    <p className="text-xs uppercase tracking-widest text-mint/60">
-      Weekly Activity
-    </p>
+        <div className="flex items-center justify-between">
 
-    <span className="font-mono text-forsythia">
-      +24%
-    </span>
-  </div>
+          <div>
+            <p className="text-xs uppercase tracking-widest text-mint/60">
+              Weekly Activity
+            </p>
 
-  <div className="mt-6 flex h-40 items-end gap-3">
+            <h4 className="mt-1 font-mono text-lg text-arctic">
+              AI Requests
+            </h4>
+          </div>
 
-    {chartBars.map((bar, index) => (
+          <span className="rounded-full bg-forsythia/10 px-3 py-1 text-xs text-forsythia">
+            +24%
+          </span>
 
-      <div
-        key={index}
-        className="flex flex-1 flex-col items-center justify-end"
-      >
+        </div>
 
-        <div
-          className="w-full rounded-t-lg bg-gradient-to-t from-[#FF9932] to-[#FFC801] transition duration-300 hover:scale-y-110"
-          style={{
-            height: `${bar}%`,
-          }}
-        />
+        {/* Empty Bar Chart */}
 
-        <span className="mt-2 text-[10px] text-mint/50">
-          {["M","T","W","T","F","S","S"][index]}
-        </span>
+        <div className="mt-8 flex h-40 items-end justify-between gap-3">
+
+          {chartBars.map((bar, index) => (
+
+            <div
+              key={index}
+              className="group flex flex-1 flex-col items-center"
+            >
+
+              {/* Chart Bar */}
+
+              <div
+                className="
+          relative
+          flex
+          h-32
+          w-full
+          items-end
+          overflow-hidden
+          rounded-lg
+          border
+          border-white/10
+          bg-white/[0.03]
+          transition-all
+          duration-300
+          hover:-translate-y-1
+          hover:border-forsythia/60
+          hover:shadow-[0_0_20px_rgba(255,200,1,0.25)]
+        "
+              >
+
+                {/* Filled Value */}
+
+                <div
+                  className="
+            absolute
+            bottom-0
+            left-0
+            w-full
+            rounded-t-lg
+            bg-gradient-to-t
+            from-[#FF9932]
+            via-[#FFC801]
+            to-[#FFE58A]
+            transition-all
+            duration-500
+            group-hover:brightness-110
+          "
+                  style={{
+                    height: `${bar}%`,
+                  }}
+                />
+
+                {/* Shine Animation */}
+
+                <div
+                  className="
+            absolute
+            inset-0
+            -translate-x-full
+            bg-gradient-to-r
+            from-transparent
+            via-white/20
+            to-transparent
+            transition-transform
+            duration-700
+            group-hover:translate-x-full
+          "
+                />
+
+                {/* Percentage Tooltip */}
+
+                <div
+                  className="
+            absolute
+            -top-7
+            left-1/2
+            -translate-x-1/2
+            rounded-md
+            bg-noir
+            px-2
+            py-1
+            text-[10px]
+            font-medium
+            text-forsythia
+            opacity-0
+            transition-all
+            duration-300
+            group-hover:-translate-y-1
+            group-hover:opacity-100
+          "
+                >
+                  {bar}%
+                </div>
+
+              </div>
+
+              {/* Day Label */}
+
+              <span
+                className="
+          mt-2
+          text-[10px]
+          text-mint/50
+          transition-colors
+          duration-300
+          group-hover:text-forsythia
+        "
+              >
+                {["M", "T", "W", "T", "F", "S", "S"][index]}
+              </span>
+
+            </div>
+
+          ))}
+
+        </div>
 
       </div>
 
-    ))}
+      <div className="mt-6 grid grid-cols-2 gap-4">
 
-  </div>
+        {[
+          ["148", "Agents"],
+          ["18K", "Jobs"],
+          ["1.8M", "API Calls"],
+          ["42ms", "Latency"],
+        ].map(([value, label], i) => (
+          <div
+            key={label}
+            className="rounded-xl border border-white/5 bg-white/5 p-4"
+          >
+            <p className="text-xs uppercase tracking-widest text-mint/60">
+              {label}
+            </p>
 
-</div>
+            <h3
+              className={`mt-2 font-mono text-3xl font-bold ${i === 3
+                  ? "text-green-400"
+                  : "text-forsythia"
+                }`}
+            >
+              {value}
+            </h3>
+          </div>
+        ))}
 
-      {/* Statistics */}
-
-<div className="mt-8 grid grid-cols-2 gap-4">
-
-  <div className="rounded-xl bg-white/5 p-4">
-    <p className="text-xs text-mint/60">Agents</p>
-    <h3 className="mt-2 font-mono text-3xl text-forsythia">
-      148
-    </h3>
-  </div>
-
-  <div className="rounded-xl bg-white/5 p-4">
-    <p className="text-xs text-mint/60">Jobs</p>
-    <h3 className="mt-2 font-mono text-3xl text-forsythia">
-      18K
-    </h3>
-  </div>
-
-  <div className="rounded-xl bg-white/5 p-4">
-    <p className="text-xs text-mint/60">API Calls</p>
-    <h3 className="mt-2 font-mono text-3xl text-forsythia">
-      1.8M
-    </h3>
-  </div>
-
-  <div className="rounded-xl bg-white/5 p-4">
-    <p className="text-xs text-mint/60">Latency</p>
-    <h3 className="mt-2 font-mono text-3xl text-green-400">
-      42ms
-    </h3>
-  </div>
-
-</div>
-
-
-
-<div className="mt-8 rounded-xl border border-forsythia/20 bg-white/5 p-4 mb-2">
-
-  <div className="flex items-center justify-between">
-
-    <p className="text-xs uppercase tracking-widest text-mint/60">
-      Processing Trend
-    </p>
-
-    <span className="text-green-400 text-xs">
-      ▲ Stable
-    </span>
-
-  </div>
-
-  <div className="mt-5 flex items-end gap-2 h-24">
-
-    {[40,60,55,70,65,85,92].map((v,i)=>(
-
-      <div
-        key={i}
-        className="flex-1 rounded-full bg-forsythia transition-all duration-300"
-        style={{
-          height:`${v}%`
-        }}
-      />
-
-    ))}
-
-  </div>
-
-</div>
+      </div>
       {/* Bottom Card */}
 
 
-      <div className="mt-auto rounded-xl border border-forsythia/20 bg-noir/80 p-4">
+      <div className="mt-6 rounded-xl border border-forsythia/20 bg-forsythia/5 p-5">
+
+        <div className="flex items-center justify-between">
+
+          <div>
+
+            <p className="text-xs uppercase tracking-widest text-mint/60">
+              AI Accuracy
+            </p>
+
+            <h2 className="mt-2 font-mono text-4xl font-bold text-forsythia">
+              99.6%
+            </h2>
+
+            <p className="mt-2 text-sm text-mint/60">
+              Models operating normally
+            </p>
+
+          </div>
+
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-green-500/15">
+
+            <div className="h-3 w-3 rounded-full bg-green-400 animate-pulse" />
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* <div className="mt-auto rounded-xl border border-forsythia/20 bg-noir/80 p-4">
 
         <div className="flex items-center justify-between">
 
@@ -184,7 +277,7 @@ const AIActivityCard = () => {
 
         </div>
 
-      </div>
+      </div> */}
 
     </aside>
   );
