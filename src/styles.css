@@ -63,7 +63,7 @@ select:focus-visible {
 }
 
 .icon-black {
-  filter: brightness(0);
+  filter: none;
 }
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition duration-200 ease-out;
