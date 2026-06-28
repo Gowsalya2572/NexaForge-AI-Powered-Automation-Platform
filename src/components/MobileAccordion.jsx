@@ -28,7 +28,11 @@ const MobileAccordion = React.memo(({ features, activeIndex, onChange }) => {
             >
               <span className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-md bg-forsythia/10">
-                  <Icon name={feature.icon} className="h-5 w-5" />
+                  <Icon name={feature.icon} className={`h-6 w-6 ${feature.icon === "cube-16-solid.svg"
+                      ? "icon-black"
+                      : "icon-yellow"
+                    }`}
+                  />
                 </span>
                 <span className="font-mono text-base font-bold text-arctic">{feature.title}</span>
               </span>
