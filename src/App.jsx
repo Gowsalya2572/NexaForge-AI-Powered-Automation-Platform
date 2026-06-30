@@ -11,6 +11,7 @@ import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import TrustedCompanies from './components/TrustedCompanies';
 import { ResizeProvider } from './hooks/useResizeContext';
+import WorkflowBuilder from './components/WorkflowBuilder';
 
 const App = () => (
   <ResizeProvider>
@@ -19,6 +20,7 @@ const App = () => (
       <main>
         <Hero />
         <TrustedCompanies />
+        <WorkflowBuilder />
         <BentoFeatures />
         <DashboardPreview />
         <Pricing />
